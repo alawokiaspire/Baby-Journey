@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Our Journey">
+<meta name="theme-color" content="#1E1430">
+<title>Our Journey</title>
+<style>
+  :root{
+    --velvet:#1E1430;
+    --velvet2:#2A1B44;
+    --royal:#4A2C6D;
+    --orchid:#B79BE0;
+    --gold:#D9B764;
+    --gold-soft:#E9D3A0;
+    --cream:#F6EFE2;
+    --muted:#A793C4;
+    --card:rgba(255,255,255,0.045);
+    --line:rgba(217,183,100,0.28);
+    --good:#8FD6A5;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{min-height:100%;background:var(--velvet)}
+  body{
+    font-family:-apple-system,'Segoe UI',Roboto,sans-serif;
+    background:var(--velvet);
+    color:var(--cream);
+    font-size:16px; line-height:1.55;
+    padding-bottom:calc(150px + env(safe-area-inset-bottom));
+    min-height:100vh;
+  }
+  body::before{
+    content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:radial-gradient(120% 90% at 50% -10%, #3A2560 0%, var(--velvet2) 45%, var(--velvet) 100%);
+  }
+  .serif{font-family:'Palatino','Palatino Linotype',Georgia,serif}
+  h1,h2,h3{font-family:'Palatino','Palatino Linotype',Georgia,serif;font-weight:600;letter-spacing:.2px}
+  .screen{display:none;padding:20px 18px 10px;max-width:560px;margin:0 auto}
+  .screen.active{display:block;animation:fade .28s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion: reduce){ *{animation:none!important;transition:none!important} }
+
+  .eyebrow{font-size:11px;letter-spacing:2.4px;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px}
+  .hairline{height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent);margin:14px 0}
+
+  /* Buttons & inputs */
+  button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+  .btn{display:block;width:100%;text-align:center;padding:14px;border-radius:14px;font-weight:600;font-size:16px}
+  .btn-gold{background:linear-gradient(135deg,var(--gold),#B99544);color:#241B35}
+  .btn-ghost{border:1px solid var(--line);color:var(--gold-soft)}
+  .btn-sm{width:auto;display:inline-block;padding:8px 14px;font-size:14px;border-radius:10px}
+  input,textarea,select{
+    font:inherit;width:100%;padding:12px 14px;border-radius:12px;
+    background:rgba(255,255,255,0.06);border:1px solid var(--line);color:var(--cream);outline:none;
+  }
+  input::placeholder,textarea::placeholder{color:var(--muted)}
+  label{display:block;font-size:13px;color:var(--muted);margin:12px 0 6px}
+  input[type=date]{-webkit-appearance:none;min-height:46px}
+  input[type=checkbox]{width:22px;height:22px;accent-color:var(--gold);flex:none}
+
+  /* Onboarding */
+  #onboard{position:fixed;inset:0;background:radial-gradient(120% 90% at 50% -10%, #3A2560 0%, var(--velvet) 70%);z-index:60;display:none;overflow:auto;padding:36px 24px}
+  #onboard.show{display:block}
+  .ob-inner{max-width:420px;margin:0 auto;text-align:center}
+  .ob-mono{font-size:52px;margin:18px 0 6px}
+  .ob-inner h1{font-size:30px;color:var(--gold-soft);margin-bottom:8px}
+  .ob-inner p{color:var(--muted);margin-bottom:8px}
+  .ob-form{text-align:left;margin-top:18px}
+
+  /* Header */
+  header{padding:22px 18px 4px;max-width:560px;margin:0 auto;display:flex;align-items:baseline;justify-content:space-between}
+  header .brand{font-family:'Palatino',Georgia,serif;font-size:19px;color:var(--gold-soft)}
+  header .datechip{font-size:12px;color:var(--muted)}
+
+  /* Progress ring */
+  .ringwrap{display:flex;align-items:center;gap:18px}
+  .ring{position:relative;width:128px;height:128px;flex:none}
+  .ring svg{transform:rotate(-90deg)}
+  .ring .center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .ring .center .wk{font-family:'Palatino',Georgia,serif;font-size:34px;color:var(--gold-soft);line-height:1}
+  .ring .center .lbl{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-top:4px}
+  .sizeline{font-size:15px}
+  .sizeline b{color:var(--gold-soft);font-family:'Palatino',Georgia,serif;font-size:18px;font-weight:600}
+  .countdown{font-size:13px;color:var(--muted);margin-top:6px}
+
+  /* Note (letter) */
+  .letter{background:linear-gradient(160deg,rgba(217,183,100,0.14),rgba(217,183,100,0.04));border:1px solid var(--gold);border-radius:18px;padding:18px;margin-bottom:14px;position:relative}
+  .letter .seal{font-size:26px;position:absolute;top:-14px;right:16px;background:var(--velvet);border:1px solid var(--gold);border-radius:50%;width:44px;height:44px;display:flex;align-items:center;justify-content:center}
+  .letter blockquote{font-family:'Palatino',Georgia,serif;font-style:italic;font-size:17px;color:var(--cream);margin-top:8px}
+  .letter .from{margin-top:10px;font-size:13px;color:var(--gold);text-align:right}
+  .locked{opacity:.75}
+
+  /* Segments */
+  .seg{display:flex;background:rgba(255,255,255,0.06);border:1px solid var(--line);border-radius:12px;padding:3px;margin-bottom:14px}
+  .seg button{flex:1;padding:9px 4px;border-radius:9px;font-size:13.5px;color:var(--muted)}
+  .seg button.on{background:var(--royal);color:var(--cream);font-weight:600}
+
+  /* Checklist rows */
+  .catTitle{font-family:'Palatino',Georgia,serif;color:var(--gold-soft);font-size:17px;margin:18px 0 8px}
+  .item{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,0.07)}
+  .item:last-child{border-bottom:none}
+  .item .nm{flex:1;font-size:15px}
+  .item .nm.done{color:var(--muted)}
+  .status{flex:none;font-size:11.5px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted);min-width:74px;text-align:center}
+  .status.have{border-color:var(--good);color:var(--good)}
+  .status.bought{border-color:var(--gold);color:var(--gold)}
+  .price{width:96px;flex:none;padding:7px 9px;font-size:14px;text-align:right}
+  .totals{display:flex;gap:10px;margin-bottom:6px}
+  .totals .card{flex:1;text-align:center;margin:0;padding:12px 8px}
+  .totals .num{font-family:'Palatino',Georgia,serif;font-size:19px;color:var(--gold-soft)}
+  .totals .cap{font-size:11px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-top:2px}
+  .del{color:#D98080;font-size:18px;padding:4px 6px;flex:none}
+  .addrow{display:flex;gap:8px;margin-top:12px}
+  .addrow input{flex:1}
+
+  /* Baby fund */
+  .fundbar{background:rgba(255,255,255,0.08);border-radius:999px;height:12px;overflow:hidden;margin-top:10px}
+  .fundbar .fill{height:100%;width:0%;background:linear-gradient(90deg,var(--gold),#B99544);border-radius:999px;transition:width .4s ease}
+  .depnote{font-size:12px;color:var(--muted)}
+
+  /* Fawzan */
+  .starbank{font-family:'Palatino',Georgia,serif;font-size:36px;color:var(--gold-soft);line-height:1.1}
+  .mission{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,0.07);width:100%;text-align:left}
+  .mission:last-child{border-bottom:none}
+  .mission .mstar{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:16px}
+  .mission.done .mstar{background:linear-gradient(135deg,var(--gold),#B99544);border-color:var(--gold)}
+  .mission .mtxt{flex:1;font-size:15px}
+  .mission.done .mtxt{color:var(--muted)}
+
+  /* Visits */
+  .visit{border-left:3px solid var(--gold);padding-left:12px;margin-bottom:14px}
+  .visit .vd{font-size:12.5px;color:var(--gold)}
+  .visit .vt{font-family:'Palatino',Georgia,serif;font-size:17px}
+  .visit .vn{font-size:14px;color:var(--muted);white-space:pre-wrap}
+
+  /* Duas */
+  .arabic{font-size:24px;line-height:2;text-align:right;direction:rtl;color:var(--gold-soft);font-family:Georgia,serif}
+  .translit{font-style:italic;color:var(--orchid);font-size:14.5px;margin-top:8px}
+  .meaning{font-size:14.5px;margin-top:8px}
+  .duasrc{font-size:12px;color:var(--muted);margin-top:8px}
+
+  /* Journal */
+  .jentry{margin-bottom:14px}
+  .jdate{font-size:12px;color:var(--gold);letter-spacing:1px}
+  .jtext{white-space:pre-wrap;font-size:15px;margin-top:4px}
+
+  /* More list */
+  .mrow{display:flex;align-items:center;justify-content:space-between;padding:15px 2px;border-bottom:1px solid rgba(255,255,255,0.07);font-size:15.5px;width:100%;text-align:left}
+  .mrow span:last-child{color:var(--muted)}
+
+  /* Bottom nav */
+  nav{position:fixed;left:0;right:0;bottom:0;background:rgba(26,17,42,0.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);display:flex;z-index:40;padding-bottom:env(safe-area-inset-bottom)}
+  nav button{flex:1;padding:11px 2px 9px;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--muted);font-size:10px;letter-spacing:.3px;position:relative}
+  nav button .ic{font-size:20px;line-height:1;opacity:.75}
+  nav button.on{color:var(--gold);font-weight:700;background:linear-gradient(180deg,rgba(217,183,100,0.16),transparent)}
+  nav button.on .ic{opacity:1;transform:scale(1.1)}
+  nav button.on::before{content:'';position:absolute;top:0;left:24%;right:24%;height:3px;background:var(--gold);border-radius:0 0 4px 4px}
+
+  .backbar{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+  .backbar button{color:var(--gold);font-size:15px}
+  .tip{background:rgba(183,155,224,0.10);border:1px solid rgba(183,155,224,0.3);border-radius:14px;padding:12px 14px;font-size:14px;color:var(--cream)}
+  .tip b{color:var(--orchid)}
+  .small{font-size:12.5px;color:var(--muted)}
+  textarea{min-height:110px;resize:vertical}
+  #lock,#welcome{position:fixed;inset:0;background:radial-gradient(120% 90% at 50% -10%, #3A2560 0%, var(--velvet) 70%);z-index:80;display:none;overflow:auto;padding:60px 26px}
+  #lock.show,#welcome.show{display:block}
+  .lk-inner{max-width:400px;margin:0 auto;text-align:center}
+  .lk-inner .big{font-size:50px;margin-bottom:14px}
+  .lk-inner h1{font-size:26px;color:var(--gold-soft);margin-bottom:8px}
+  .lk-inner p{color:var(--muted);font-size:14.5px;margin-bottom:6px}
+  #lock input{text-align:center;font-size:18px;letter-spacing:2px;margin-top:16px}
+  .shake{animation:shk .35s ease}
+  @keyframes shk{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}50%{transform:translateX(8px)}75%{transform:translateX(-5px)}}
+  #welcome .wl-text{font-family:'Palatino',Georgia,serif;font-size:19px;line-height:1.8;color:var(--cream);text-align:center;margin:20px 0}
+  #welcome .wl-sign{font-family:'Palatino',Georgia,serif;font-style:italic;color:var(--gold);margin-bottom:26px}
+  .a2hs{background:linear-gradient(160deg,rgba(217,183,100,0.16),rgba(217,183,100,0.05));border:1px solid var(--gold);border-radius:14px;padding:12px 14px;font-size:13.5px;margin-bottom:14px;display:flex;gap:10px;align-items:flex-start}
+  .a2hs .x{flex:none;color:var(--muted);font-size:18px;padding:0 4px}
+  .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:100px;background:var(--gold);color:#241B35;padding:10px 18px;border-radius:999px;font-weight:600;font-size:14px;z-index:70;display:none}
+</style>
+</head>
+<body>
+
+<!-- Passcode lock -->
+<div id="lock">
+  <div class="lk-inner">
+    <div class="big">🔐</div>
+    <h1 class="serif">A gift with a secret</h1>
+    <p>This little home opens only for one woman. Enter the word that only the two of you know.</p>
+    <input id="lock-input" placeholder="Our secret word" autocomplete="off">
+    <div style="height:16px"></div>
+    <button class="btn btn-gold" onclick="tryUnlock()">Unlock</button>
+  </div>
+</div>
+
+<!-- Welcome splash (first open only) -->
+<div id="welcome">
+  <div class="lk-inner">
+    <div class="big">🎉🤍</div>
+    <h1 class="serif">Congratulations, my love, Omo mi ❤️</h1>
+    <div class="wl-text">You are carrying our world again.<br><br>So I built this little home for you, to walk beside you through every single week, until the day we meet our baby.<br><br>Every note, every dua, every detail in here was placed with you in mind.</div>
+    <div class="wl-sign">— Your sweet husband, who loves you more than data can store</div>
+    <button class="btn btn-gold" onclick="closeWelcome()">Open my gift 🎁</button>
+  </div>
+</div>
+
+<!-- Onboarding -->
+<div id="onboard">
+  <div class="ob-inner">
+    <div class="ob-mono">🤍</div>
+    <h1 class="serif">A gift, for you</h1>
+    <p>Made with love by your husband, to walk beside you through every week of this journey.</p>
+    <div class="ob-form">
+      <label>Your name (or what he calls you)</label>
+      <input id="ob-name" placeholder="e.g. Adebukonla">
+      <label>Do you know your due date?</label>
+      <select id="ob-mode" onchange="obMode()">
+        <option value="edd">Yes, I know my due date</option>
+        <option value="lmp">No, I know my last period date</option>
+      </select>
+      <div id="ob-edd-wrap">
+        <label>Expected due date</label>
+        <input type="date" id="ob-edd">
+      </div>
+      <div id="ob-lmp-wrap" style="display:none">
+        <label>First day of your last period</label>
+        <input type="date" id="ob-lmp">
+        <p class="small" style="margin-top:6px">Your due date will be calculated (40 weeks from this date). The doctor's scan date can replace it later in Settings.</p>
+      </div>
+      <div style="height:18px"></div>
+      <button class="btn btn-gold" onclick="finishOnboard()">Begin our journey</button>
+    </div>
+  </div>
+</div>
+
+<header>
+  <div class="brand" id="hdr-brand">Our Journey</div>
+  <div class="datechip" id="hdr-date"></div>
+</header>
+
+<!-- HOME -->
+<div class="screen active" id="scr-home">
+  <div class="a2hs" id="a2hs" style="display:none"><div style="flex:1" id="a2hs-text"></div><button class="x" onclick="dismissA2HS()">×</button></div>
+  <div class="card" id="nojs-note" style="border-color:#D98080">
+    <div class="eyebrow" style="color:#D98080">One small step needed</div>
+    <p style="font-size:14.5px">If you can read this message, the app is being previewed in a viewer that blocks its engine (the iPhone Files preview does this). Nothing is broken. On iPhone, open this file inside the free <b>Documents by Readdle</b> app, or open the app's web link in Safari and use Share → Add to Home Screen. It will then work fully.</p>
+  </div>
+  <div class="card">
+    <div class="eyebrow">This week</div>
+    <div class="ringwrap">
+      <div class="ring">
+        <svg width="128" height="128" viewBox="0 0 128 128">
+          <circle cx="64" cy="64" r="56" fill="none" stroke="rgba(255,255,255,0.10)" stroke-width="8"/>
+          <circle id="ring-prog" cx="64" cy="64" r="56" fill="none" stroke="#D9B764" stroke-width="8" stroke-linecap="round" stroke-dasharray="351.9" stroke-dashoffset="351.9"/>
+        </svg>
+        <div class="center"><div class="wk" id="wk-num">–</div><div class="lbl">of 40 weeks</div></div>
+      </div>
+      <div>
+        <div class="sizeline" id="wk-size"></div>
+        <div class="countdown" id="wk-count"></div>
+      </div>
+    </div>
+    <div class="hairline"></div>
+    <p id="wk-body" style="font-size:15px"></p>
+    <div style="height:10px"></div>
+    <div class="tip" id="wk-tip"></div>
+  </div>
+
+  <div class="card" id="deen-card">
+    <div class="eyebrow">From the Qur'an, for this stage</div>
+    <div class="arabic" id="deen-ar" style="font-size:20px;line-height:1.9"></div>
+    <div class="meaning" id="deen-m"></div>
+    <div class="duasrc" id="deen-ref"></div>
+    <div class="hairline"></div>
+    <p id="deen-n" style="font-size:14px"></p>
+  </div>
+
+  <div class="letter" id="note-card">
+    <div class="seal" id="note-seal">💌</div>
+    <div class="eyebrow" id="note-eyebrow">A note from him</div>
+    <blockquote id="note-text"></blockquote>
+    <div class="from" id="note-from"></div>
+  </div>
+
+  <div class="card" id="ginger-card">
+    <div class="eyebrow">Hubby's daily ginger 🔥</div>
+    <blockquote class="serif" id="ginger-text" style="font-style:italic;font-size:16.5px"></blockquote>
+    <div style="height:12px"></div>
+    <button class="btn btn-ghost btn-sm" onclick="anotherGinger()">Another one 😄</button>
+  </div>
+
+  <div class="card" id="next-visit-card" style="display:none">
+    <div class="eyebrow">Next visit</div>
+    <div id="next-visit"></div>
+  </div>
+
+  <div class="card">
+    <div class="eyebrow">Today</div>
+    <p style="font-size:15px">How are you feeling, <span class="herName">mama</span>?</p>
+    <div style="height:10px"></div>
+    <button class="btn btn-ghost" onclick="openJournal()">Write in my journal</button>
+  </div>
+</div>
+
+<!-- LISTS -->
+<div class="screen" id="scr-lists">
+  <h2 style="margin-bottom:12px">Baby lists</h2>
+  <div class="seg">
+    <button id="segShop" class="on" onclick="setListMode('shop')">Shopping</button>
+    <button id="segBag" onclick="setListMode('bag')">Hospital bag</button>
+    <button id="segFund" onclick="setListMode('fund')">Baby fund</button>
+  </div>
+
+  <div id="list-shop">
+    <div class="totals">
+      <div class="card"><div class="num" id="tot-planned">₦0</div><div class="cap">Planned</div></div>
+      <div class="card"><div class="num" id="tot-spent">₦0</div><div class="cap">Spent</div></div>
+      <div class="card"><div class="num" id="tot-left">₦0</div><div class="cap">Remaining</div></div>
+    </div>
+    <p class="small" style="margin-bottom:4px">Tap the status pill to cycle: <b style="color:var(--gold-soft)">To buy</b> → <b style="color:var(--good)">Have it</b> (already available at home, nothing to spend) → <b style="color:var(--gold)">Bought</b>. Enter estimated prices in naira; the totals dey update themselves, no shaking.</p>
+    <div id="shop-list"></div>
+    <div class="card">
+      <div class="eyebrow">Add your own item</div>
+      <div class="addrow">
+        <input id="new-item-name" placeholder="Item name">
+      </div>
+      <div class="addrow">
+        <select id="new-item-cat"></select>
+        <button class="btn btn-gold btn-sm" onclick="addItem()">Add</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="list-bag" style="display:none">
+    <p class="small" style="margin-bottom:6px">Aim to have this packed by week 34, sitting by the door.</p>
+    <div id="bag-list"></div>
+  </div>
+
+  <div id="list-fund" style="display:none">
+    <div class="card" style="text-align:center">
+      <div class="eyebrow">Baby fund</div>
+      <div class="serif" id="fund-saved" style="font-size:32px;color:var(--gold-soft)">₦0</div>
+      <div class="small" id="fund-target-line"></div>
+      <div class="fundbar"><div class="fill" id="fund-bar"></div></div>
+      <div class="small" id="fund-left" style="margin-top:8px"></div>
+    </div>
+    <div class="card">
+      <div class="eyebrow">Log a deposit</div>
+      <div class="addrow">
+        <input id="dep-amt" inputmode="numeric" placeholder="₦ amount">
+        <button class="btn btn-gold btn-sm" onclick="addDep()">Add</button>
+      </div>
+      <label>Savings target (₦)</label>
+      <input id="fund-target" inputmode="numeric" onchange="setTarget(this.value)">
+      <p class="small" style="margin-top:8px">For baby gear, HMO gaps, and mama's postpartum soft life. Line one of the family budget.</p>
+    </div>
+    <div class="eyebrow" style="margin:14px 0 8px">Deposits</div>
+    <div id="dep-list"></div>
+  </div>
+</div>
+
+<!-- FAWZAN -->
+<div class="screen" id="scr-fawzan">
+  <h2 style="margin-bottom:4px">Fawzy's Prep Zone</h2>
+  <p class="small" style="margin-bottom:12px">Big brother training camp. Each mission done today earns one star. Missions reset every morning; the star bank keeps growing.</p>
+  <div class="card" style="text-align:center">
+    <div class="eyebrow">Star bank</div>
+    <div class="starbank" id="fz-stars">⭐ 0</div>
+    <div class="small" id="fz-milestone" style="margin-top:6px"></div>
+  </div>
+  <div class="eyebrow" style="margin:4px 0 8px">Today's missions</div>
+  <div class="card" style="padding:6px 16px" id="fz-list"></div>
+  <div class="tip"><b>House rule:</b> agree a reward with Fawzy for every 10 stars. Big brother motivation na serious business. 😄</div>
+</div>
+
+<!-- VISITS -->
+<div class="screen" id="scr-visits">
+  <h2 style="margin-bottom:12px">Doctor visits</h2>
+  <div class="card">
+    <div class="eyebrow">Log a visit</div>
+    <label>Date</label><input type="date" id="v-date">
+    <label>Title</label><input id="v-title" placeholder="e.g. Antenatal registration, 20-week scan">
+    <label>Notes (weight, BP, what the doctor said)</label><textarea id="v-notes"></textarea>
+    <div style="height:12px"></div>
+    <button class="btn btn-gold" onclick="addVisit()">Save visit</button>
+  </div>
+  <div class="card">
+    <div class="eyebrow">Questions for my doctor</div>
+    <p class="small">Write them here as they come to you, so nothing is forgotten in the consulting room.</p>
+    <div id="q-list" style="margin-top:8px"></div>
+    <div class="addrow">
+      <input id="new-q" placeholder="e.g. Ask about the anomaly scan">
+      <button class="btn btn-gold btn-sm" onclick="addQ()">Add</button>
+    </div>
+  </div>
+  <div class="eyebrow" style="margin:16px 0 8px">Past visits</div>
+  <div id="visit-list"></div>
+</div>
+
+<!-- FAITH -->
+<div class="screen" id="scr-faith">
+  <h2 style="margin-bottom:4px">Faith & comfort</h2>
+  <p class="small" style="margin-bottom:14px">Duas for this season, and gentle reminders for the heart.</p>
+  <div id="dua-list"></div>
+</div>
+
+<!-- MORE -->
+<div class="screen" id="scr-more">
+  <h2 style="margin-bottom:12px">More</h2>
+  <div class="card" style="padding:6px 16px">
+    <button class="mrow" onclick="openJournal()"><span>📖&nbsp; My journal</span><span>›</span></button>
+    <button class="mrow" onclick="showScreen('scr-notes')"><span>💌&nbsp; Notes from him (view & edit)</span><span>›</span></button>
+    <button class="mrow" onclick="showScreen('scr-settings')"><span>⚙️&nbsp; My details</span><span>›</span></button>
+    <button class="mrow" onclick="showScreen('scr-backup')"><span>🛡&nbsp; Backup & restore</span><span>›</span></button>
+    <button class="mrow" onclick="showScreen('scr-about')"><span>🤍&nbsp; About this app</span><span>›</span></button>
+  </div>
+</div>
+
+<!-- JOURNAL -->
+<div class="screen" id="scr-journal">
+  <div class="backbar"><button onclick="showScreen('scr-more')">‹ Back</button></div>
+  <h2 style="margin-bottom:12px">My journal</h2>
+  <div class="card">
+    <textarea id="j-text" placeholder="Dear little one... or just how today felt."></textarea>
+    <div style="height:10px"></div>
+    <button class="btn btn-gold" onclick="addEntry()">Save entry</button>
+  </div>
+  <div id="j-list"></div>
+</div>
+
+<!-- NOTES EDIT -->
+<div class="screen" id="scr-notes">
+  <div class="backbar"><button onclick="showScreen('scr-more')">‹ Back</button></div>
+  <h2 style="margin-bottom:6px">Notes from him</h2>
+  <p class="small" style="margin-bottom:12px">One note unlocks each week. Tap any note to edit the words (this is where he makes them his own).</p>
+  <div id="notes-list"></div>
+</div>
+
+<!-- SETTINGS -->
+<div class="screen" id="scr-settings">
+  <div class="backbar"><button onclick="showScreen('scr-more')">‹ Back</button></div>
+  <h2 style="margin-bottom:12px">My details</h2>
+  <div class="card">
+    <label>Your name</label><input id="s-name">
+    <label>Due date (update after your dating scan)</label><input type="date" id="s-edd">
+    <label>Names he calls you (one per line; the greeting rotates daily)</label>
+    <textarea id="s-nicks" style="min-height:120px"></textarea>
+    <label>His names (one per line; note signatures rotate daily)</label>
+    <textarea id="s-his" style="min-height:90px"></textarea>
+    <div style="height:12px"></div>
+    <button class="btn btn-gold" onclick="saveSettings()">Save</button>
+  </div>
+</div>
+
+<!-- BACKUP -->
+<div class="screen" id="scr-backup">
+  <div class="backbar"><button onclick="showScreen('scr-more')">‹ Back</button></div>
+  <h2 style="margin-bottom:12px">Backup & restore</h2>
+  <div class="card">
+    <p class="small">Everything lives only on this phone. Once in a while, copy a backup and send it to yourself on WhatsApp. If the phone is ever changed, paste it back here.</p>
+    <div style="height:12px"></div>
+    <button class="btn btn-gold" onclick="doBackup()">Copy my backup</button>
+    <div style="height:10px"></div>
+    <textarea id="restore-box" placeholder="Paste a backup here to restore"></textarea>
+    <div style="height:10px"></div>
+    <button class="btn btn-ghost" onclick="doRestore()">Restore from backup</button>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div class="screen" id="scr-about">
+  <div class="backbar"><button onclick="showScreen('scr-more')">‹ Back</button></div>
+  <h2 style="margin-bottom:12px">About this app</h2>
+  <div class="card">
+    <p style="font-size:15px">This app was made for one woman only: <b class="herName">you</b>.</p>
+    <div class="hairline"></div>
+    <p class="small">It works fully offline and keeps everything private on this phone. It carries the journey from now until you meet your baby: weekly updates, notes from your husband, daily ginger, Fawzy's big-brother missions, the shopping budget and baby fund, the hospital bag, doctor visits, duas, and your own journal.</p>
+    <div class="hairline"></div>
+    <p class="small">The "From the Qur'an" section matches your baby's stage of development to the verses where Allah describes those exact stages, together with authentic hadith. Islam gives us stage guidance rather than week-by-week rules, so later weeks carry general reminders from the Qur'an and Sunnah, never invented ones.</p>
+    <div class="hairline"></div>
+    <p class="small">This app shares general information to accompany you, not medical advice. For anything about your health or your baby's health, your doctor's word always comes first. If you notice bleeding, severe pain, severe headaches or swelling, fever, or reduced baby movement later on, please contact your hospital right away.</p>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<nav>
+  <button id="nav-scr-home" class="on" onclick="showTab('scr-home')"><span class="ic">🏠</span>Home</button>
+  <button id="nav-scr-lists" onclick="showTab('scr-lists')"><span class="ic">🧸</span>Lists</button>
+  <button id="nav-scr-fawzan" onclick="showTab('scr-fawzan')"><span class="ic">⭐</span>Fawzy</button>
+  <button id="nav-scr-visits" onclick="showTab('scr-visits')"><span class="ic">🩺</span>Visits</button>
+  <button id="nav-scr-faith" onclick="showTab('scr-faith')"><span class="ic">🤲</span>Faith</button>
+  <button id="nav-scr-more" onclick="showTab('scr-more')"><span class="ic">☰</span>More</button>
+</nav>
+<script>
+/* ---------- WEEK BY WEEK ---------- */
+const WEEKS = {
+ 4:{s:"a tiny poppy seed",b:"A tiny life has begun and is settling in. Your body already knows, even if the world does not yet.",t:"Start a daily folic acid routine if you have not. It matters most in these very first weeks."},
+ 5:{s:"an apple seed",b:"The heart is forming this very week, and the neural tube that becomes the brain and spine is closing. Tiredness and tender breasts are normal.",t:"Rest without guilt. Growing a heart is heavy work, even if nothing shows."},
+ 6:{s:"a small bean seed",b:"A tiny heart has started beating, around twice the speed of yours. Little buds that will become arms and legs are appearing.",t:"Register for antenatal care soon; an early scan between weeks 6 and 8 confirms the due date."},
+ 7:{s:"a groundnut",b:"Baby has doubled in size in a week. The brain is growing fast, and nausea may be making itself known.",t:"Small, frequent meals help with nausea more than big ones. Keep dry crackers or garri soakings light and near."},
+ 8:{s:"a raspberry",b:"Fingers and toes are forming, and baby is moving already, though far too small for you to feel it.",t:"Water, water, water. Aim for 8 to 10 cups a day, more in Lagos heat."},
+ 9:{s:"a small grape",b:"All essential organs have begun to form. The tail is gone; this is unmistakably a tiny human now.",t:"If smells set you off, let others handle the cooking for a while. This phase passes."},
+10:{s:"a date fruit (dabino)",b:"Baby has finished the most critical construction phase. Joints work, and tiny nails are starting to grow.",t:"Gentle walks count as exercise. Twenty minutes in the cool of the evening is plenty."},
+11:{s:"a lime",b:"Baby can open and close little fists and is starting to practise breathing movements with amniotic fluid.",t:"If you have not told your employer or planned around work yet, start thinking about how and when."},
+12:{s:"a plum",b:"The end of the first trimester. Reflexes are developing; if you press your tummy, baby squirms, though you cannot feel it yet.",t:"Nausea often begins to lift from here. Celebrate small mercies."},
+13:{s:"an okra pod",b:"Welcome to the second trimester, usually the kindest one. Baby now has fingerprints that belong to no one else on earth.",t:"Energy often returns now. Use it for the pleasant plans, not only chores."},
+14:{s:"a lemon",b:"Baby can squint, frown and maybe suck a thumb. Your energy is likely returning and appetite waking up.",t:"Feed the appetite with protein and iron: beans, fish, eggs, ugu, liver in moderation."},
+15:{s:"an apple",b:"Baby can sense light now, even with fused eyelids, and the skeleton is hardening from cartilage to bone.",t:"Calcium time: milk, yoghurt, sardines, kuli-kuli. Baby takes what baby needs, so eat for your own bones too."},
+16:{s:"an avocado (pear)",b:"Growth spurt season. Some mamas feel the very first flutters between now and week 20, like tiny bubbles.",t:"Start sleeping on your side when you can, ideally the left. A pillow between the knees changes everything."},
+17:{s:"a large onion",b:"Baby is practising sucking and swallowing, and fat stores are beginning to form under the skin.",t:"A little daily stretching keeps back pain from settling in as the bump grows."},
+18:{s:"a tatashe pepper",b:"Ears are in place and working. Baby is beginning to hear your heartbeat, your voice, your world.",t:"Talk and sing to the bump. Your voice is the sound baby will know best at birth."},
+19:{s:"a mango",b:"A protective coating called vernix now covers baby's skin. Movements are getting stronger and more definite.",t:"The big anomaly scan is usually at weeks 20 to 22. Book it, and let your husband be there for this one."},
+20:{s:"a small banana",b:"Halfway. Baby swallows more, sleeps and wakes in cycles, and you may now clearly feel the kicks.",t:"Take a bump photo today. You are at the exact middle of the journey."},
+21:{s:"a carrot",b:"Baby's movements are coordinated now, more karate than flutter. Eyebrows and eyelids are fully formed.",t:"Notice the pattern of movements that is normal for your baby; that pattern becomes your best monitor later."},
+22:{s:"a small pawpaw",b:"Baby looks like a miniature newborn now, with lips, eyelids and even tiny tooth buds under the gums.",t:"Check your iron level at the next visit. Many Nigerian mamas run low without knowing."},
+23:{s:"a large grapefruit",b:"Baby can hear loud sounds from outside now, like the generator or a slammed door, and may jump at them.",t:"Swollen feet by evening are common. Raise the legs, drink water, and wear kind shoes."},
+24:{s:"a corn cob",b:"Baby's face is fully formed, and the lungs are developing the branches they will need for that first cry.",t:"Ask your doctor about the glucose screening test, usually done between weeks 24 and 28."},
+25:{s:"a cauliflower",b:"Baby is plumping up nicely, and the wrinkled skin is smoothing out as fat fills in.",t:"Heartburn creeping in? Eat earlier in the evening and prop your pillows a little higher."},
+26:{s:"a head of lettuce",b:"Eyes are beginning to open for the first time, and baby responds to your voice with movement.",t:"Begin thinking about your birth plan and who will handle Fawzy on the big day."},
+27:{s:"a coconut",b:"The final trimester begins. Baby now has sleep and wake cycles and may even hiccup, which you feel as rhythmic taps.",t:"From now, rest is productivity. Guard your sleep like an asset."},
+28:{s:"a large eggplant",b:"Baby can blink, dream, and is settling into a favourite position. Your visits usually become more frequent from now.",t:"Start doing a daily kick check: baby should move regularly every day. Any big reduction, call the hospital same day."},
+29:{s:"a small melon",b:"Baby's brain is developing billions of neurons and the bones are fully formed, though still soft.",t:"Pelvic floor exercises now will thank you later. A few squeezes while sitting in traffic counts."},
+30:{s:"a cabbage",b:"Baby's eyesight is developing and there is real strength in those kicks now. Space is getting tighter in there.",t:"Time to start gathering the baby items on your list, gently, before third-trimester tiredness returns."},
+31:{s:"a pineapple",b:"All five senses are working. Baby is gaining weight quickly now, about 200g every week.",t:"Braxton Hicks practice tightenings may start. Irregular and painless is normal; regular and painful is a call to the doctor."},
+32:{s:"a large yam tuber",b:"Baby is likely turning head-down in preparation. Fingernails and toenails are complete.",t:"Pack a small emergency card in your bag: hospital name, blood group, husband's number, HMO details."},
+33:{s:"a butternut squash",b:"Baby's bones are hardening, except the skull, which stays soft and clever for the journey out.",t:"Sleep may get harder. Naps are not laziness at 33 weeks; they are strategy."},
+34:{s:"a cantaloupe melon",b:"The lungs are nearly mature. A baby born from now generally does very well.",t:"Hospital bag week. Pack it, zip it, and put it where everyone can find it."},
+35:{s:"a honeydew melon",b:"Baby is mostly just gaining weight now, getting rounder and stronger for day one.",t:"Confirm the birth logistics: transport at any hour, who drives, who stays with Fawzy, cash access."},
+36:{s:"a large pawpaw",b:"Baby is considered early term from next week and may drop lower into your pelvis, easing your breathing.",t:"Visits are usually weekly from now. Never mind the frequency; each one is a checkpoint."},
+37:{s:"a bunch of ripe plantains",b:"Full term is around the corner. Baby is practising breathing, sucking and gripping for the outside world.",t:"Rest, eat well, and keep the phone charged. From here, every day is a maybe."},
+38:{s:"a small watermelon",b:"Baby's brain and lungs continue fine-tuning until the very end. Any day now is a safe day.",t:"Know the true labour signs: regular tightening that grows stronger, waters breaking, or a show. When in doubt, call."},
+39:{s:"a mini pumpkin",b:"Baby is simply waiting for the signal now, fully formed, fully loved, fully ready.",t:"Walk gently, rest deeply, and keep the home calm. Baby chooses the day."},
+40:{s:"a full watermelon",b:"Forty weeks. Whether baby comes today or keeps you waiting a little longer, you have carried this journey beautifully.",t:"Going past the due date is common, especially with second babies keeping their own schedule. Your doctor will guide the waiting."},
+41:{s:"riper than any fruit",b:"Baby is taking a little extra time, which is common and usually fine under your doctor's watch.",t:"Your hospital will monitor closely now and discuss next steps with you. You are in the final steps of the journey."}
+};
+
+/* ---------- WEEKLY NOTES (drafts; he edits in-app) ---------- */
+const NOTE_DEFAULTS = {
+ 5:"We just found out, and I have not stopped smiling inside. Thank you for carrying our world again.",
+ 6:"A tiny heart started beating this week. Two heartbeats in one body. You amaze me.",
+ 7:"If food smells are fighting you, tell me what you can manage and I will make sure it appears.",
+ 8:"You are doing the hardest work in this family right now, quietly, without applause. I see it.",
+ 9:"I prayed for you both this morning. May Allah make every week of this journey easy on you.",
+10:"You have done this before and made it look graceful. Watching you do it again is a privilege.",
+11:"Whatever you crave, just say it. Consider me your personal market runner from today.",
+12:"First trimester, conquered. The hardest stretch is behind you, my love.",
+13:"Our baby now has fingerprints that no one else in the world has. We made someone brand new.",
+14:"I hope your energy is coming back. Either way, take mine; I have plenty saved up for you.",
+15:"You think I do not notice how much you still carry for this home while carrying our child. I notice everything.",
+16:"Sleep on your side, rest when tired, and leave the worrying to me. That is my department now.",
+17:"Halfway to halfway. Every week you make our family bigger just by breathing.",
+18:"Baby can hear now. So I am officially outnumbered by people who eavesdrop on me in this house.",
+19:"The big scan is near. I will be right there beside you, holding your hand and pretending I understand the screen.",
+20:"Halfway, my darling. Twenty weeks of quiet strength. I am so proud to be yours.",
+21:"Those kicks are our baby's first messages. Reply to them for me when I am at work.",
+22:"You are more beautiful now than the day I married you, and I did not think that was possible.",
+23:"Swollen feet, tired back, and still you smile. Where do you keep all that grace?",
+24:"Whatever the budget says, your comfort is line one. Everything else can adjust.",
+25:"I thank Allah for you every day. Being your husband is the easiest good decision I ever made.",
+26:"Start dreaming about the delivery day details; I will handle every arrangement you name.",
+27:"Third trimester. The final stretch. Lean on me harder now, that is what I am here for.",
+28:"Feel those kicks every day and tell me the news each evening. It is my favourite report to receive.",
+29:"You have never once complained where others would. I do not take that quiet strength for granted.",
+30:"Ten weeks to go. The countdown is real now, and so is my excitement.",
+31:"Rest is your job now. Ours is to spoil you. The house understands the new arrangement.",
+32:"I have your hospital plan in my head like a project charter. Nothing will catch us unprepared.",
+33:"When you cannot sleep at night, wake me. Midnight company is part of my duties.",
+34:"Hospital bag packed and by the door. You just focus on you and our little one.",
+35:"Soon there will be one more person who loves you in this house. They will still love you second most. First is taken.",
+36:"Any week now. Phone charged, fuel full, heart ready. We are ready because you made us ready.",
+37:"Full term, full house, full heart. May Allah grant you a safe and easy delivery, my love.",
+38:"Every day I look at you and think: she is about to give me the second greatest gift of my life, again.",
+39:"Whenever baby decides, we are ready. You have done everything beautifully. Now we simply wait together.",
+40:"Forty weeks of quiet heroism. Whatever day our baby chooses, know this: I could not have asked Allah for a better mother for my children."
+};
+
+/* ---------- NICKNAMES (rotate daily; editable in Settings) ---------- */
+const NICKS_DEFAULT = ["Adebukonla","My Queen","Mummy Fawzan","Iya Fawzy","Aniks Baby","Ruka Baby"];
+const HIS_DEFAULT = ["Olajide","Mr. A","Your sweet husband","Your biggest fan","Hubby"];
+
+/* ---------- HUBBY'S DAILY GINGER ---------- */
+const GINGER = [
+ "Good morning, my Queen. Baby dey grow, you dey glow. Na teamwork.",
+ "If anybody stress you today, forward them straight to my office.",
+ "You carry our whole future dey waka about. Small madam, big assignment.",
+ "Drink water o. This your pikin dey swim laps inside there.",
+ "Fine girl, no wahala. Tired girl, still no wahala. I dey your side either way.",
+ "The way you dey manage me plus Fawzan plus this pregnancy? Nobel Prize dey come.",
+ "Rest today abeg. The house no go collapse because you sleep.",
+ "Every kick wey you feel na baby dey type 'I love you mummy'.",
+ "Even in wrapper and hairnet, you never one day look ordinary to me. Na my superstar.",
+ "Whatever you crave today, just talk am. Your personal delivery man dey standby.",
+ "Allah gave me you, then Fawzan, now this one. I no fit ever finish thanking Him.",
+ "No carry anything heavy o! That includes worry. Drop am for me.",
+ "Second baby, same magic. You sef dey wonder how you take dey do am? Me too.",
+ "Your smile na my daily ginger. Send me one make I take survive this meeting.",
+ "When you tire, remember say na full human being you dey build. Me? Spreadsheet.",
+ "May every day of this journey soft for you like agege bread wey just land.",
+ "I see everything you do for this family, even the ones you think nobody notices.",
+ "You plus that bump na the finest combination for this whole Lagos.",
+ "Today's forecast: 100% chance of your husband spoiling you. No escape route.",
+ "One day our children go hear how their mother carried them like a champion. I go be the narrator."
+];
+
+/* ---------- FROM THE QUR'AN, BY STAGE ---------- */
+const DEEN = [
+ {max:5, ref:"Surah Al-Mu'minun 23:12–13",
+  ar:"وَلَقَدْ خَلَقْنَا الْإِنسَانَ مِن سُلَالَةٍ مِّن طِينٍ ثُمَّ جَعَلْنَاهُ نُطْفَةً فِي قَرَارٍ مَّكِينٍ",
+  m:"We created man from an essence of clay, then placed him as a nutfah (a drop) in a firm resting place.",
+  n:"Baby is at the very first stage the Qur'an names: the nutfah, settled in the safe lodging Allah Himself designed. The Sunnah for this season is simple: gratitude, gentle rest, and keeping your daily adhkar."},
+ {max:9, ref:"Surah Al-Mu'minun 23:14 · Bukhari 3208 & Muslim 2643",
+  ar:"ثُمَّ خَلَقْنَا النُّطْفَةَ عَلَقَةً",
+  m:"Then We made the drop into an alaqah (a clinging form).",
+  n:"This is the alaqah stage: baby is literally clinging to you, exactly as described. In the authentic hadith of Ibn Mas'ud, the Prophet ﷺ taught that every stage of this creation is written and watched over. Nothing about this child is left to chance."},
+ {max:13, ref:"Surah Al-Hajj 22:5",
+  ar:"فَإِنَّا خَلَقْنَاكُم مِّن تُرَابٍ ثُمَّ مِن نُّطْفَةٍ ثُمَّ مِنْ عَلَقَةٍ ثُمَّ مِن مُّضْغَةٍ",
+  m:"We created you from dust, then from a drop, then from a clinging form, then from a mudghah (a chewed-like lump), formed and unformed.",
+  n:"Baby is passing through the mudghah stage, taking shape day by day. Hold your five daily prayers as your anchor through the tiredness; they are the best routine an expectant mother can keep."},
+ {max:18, ref:"Surah Al-Mu'minun 23:14",
+  ar:"فَكَسَوْنَا الْعِظَامَ لَحْمًا ۚ فَتَبَارَكَ اللَّهُ أَحْسَنُ الْخَالِقِينَ",
+  m:"...and We clothed the bones with flesh. So blessed is Allah, the best of creators.",
+  n:"Bones are forming and being clothed with flesh, the exact sequence the Qur'an describes. A beautiful practice now: recite Qur'an aloud in the house. Baby's hearing is switching on, and your voice is the first sound of home."},
+ {max:20, ref:"Hadith of Ibn Mas'ud · Bukhari 3208, Muslim 2643",
+  ar:"",
+  m:"The Prophet ﷺ described that after the stages of creation, the ruh (soul) is breathed into the child at 120 days from conception.",
+  n:"Around this stage, scholars say, the ruh has been breathed into your baby. You are now carrying a living soul. Make plenty of dua in these days; ask Allah for a righteous, healthy child and an easy remainder of the journey."},
+ {max:26, ref:"Surah Az-Zumar 39:6",
+  ar:"يَخْلُقُكُمْ فِي بُطُونِ أُمَّهَاتِكُمْ خَلْقًا مِّن بَعْدِ خَلْقٍ فِي ظُلُمَاتٍ ثَلَاثٍ",
+  m:"He creates you in the wombs of your mothers, creation after creation, within three darknesses.",
+  n:"Baby grows 'creation after creation' inside three layers of protection Allah describes. Sunnah for the season: keep the morning and evening adhkar, and Ayat al-Kursi before sleep for calm nights."},
+ {max:33, ref:"Surah Luqman 31:14",
+  ar:"حَمَلَتْهُ أُمُّهُ وَهْنًا عَلَىٰ وَهْنٍ",
+  m:"His mother carried him in weakness upon weakness.",
+  n:"Allah Himself testifies to what you are feeling now: weakness upon weakness. Every heavy step is honoured in the Qur'an. Accept help, rest without guilt, and know that your rank as a mother keeps rising with each week."},
+ {max:38, ref:"Surah Al-Ahqaf 46:15",
+  ar:"حَمَلَتْهُ أُمُّهُ كُرْهًا وَوَضَعَتْهُ كُرْهًا",
+  m:"His mother carried him with hardship and gave birth to him with hardship.",
+  n:"The Qur'an counts both the carrying and the delivery as your sacrifice, recorded in full. Keep the dua for ease on your lips: Rabbi yassir wa la tu'assir (My Lord, make it easy, and do not make it difficult)."},
+ {max:41, ref:"Surah Maryam 19:25",
+  ar:"وَهُزِّي إِلَيْكِ بِجِذْعِ النَّخْلَةِ تُسَاقِطْ عَلَيْكِ رُطَبًا جَنِيًّا",
+  m:"Shake the trunk of the palm tree towards you; it will drop fresh, ripe dates upon you.",
+  n:"When labour came to Maryam, Allah provided her fresh dates. Many mothers keep dates near in these final weeks, following her example. May Allah grant you the ease and honour He granted her."}
+];
+
+/* ---------- FAWZAN'S MISSIONS ---------- */
+const FZ_MISSIONS = [
+ ["m1","Sing one song to mummy's tummy 🎵"],
+ ["m2","Give mummy one gentle hug 🤗"],
+ ["m3","Draw a picture for the baby 🖍"],
+ ["m4","Bring mummy her water 💧"],
+ ["m5","Say a short prayer for the baby 🤲"],
+ ["m6","Help carry or pack something small 🧺"]
+];
+
+/* ---------- SHOPPING LIST ---------- */
+const CATS = ["Feeding","Clothing","Sleeping","Bathing & care","Health","Nappies","For mama","For Fawzy","Out & about"];
+const SHOP_DEFAULTS = [
+ ["Feeding","Feeding bottles (x4)"],["Feeding","Bottle steriliser"],["Feeding","Bottle brush"],["Feeding","Breast pump"],["Feeding","Nursing bras (x3)"],["Feeding","Nursing pillow"],["Feeding","Burp cloths (x6)"],["Feeding","Food flask for hot water"],["Feeding","Nipple cream"],["Feeding","Infant formula (only if doctor prescribes)"],["Feeding","Formula measuring flask (if formula is needed)"],
+ ["Clothing","Bodysuits 0-3m (x8)"],["Clothing","Sleepsuits (x6)"],["Clothing","Baby caps (x4)"],["Clothing","Mittens & booties (x4 sets)"],["Clothing","Socks (x6)"],["Clothing","Bibs (x6)"],["Clothing","Receiving blankets (x4)"],["Clothing","Baby shawl"],["Clothing","Cardigans (x2)"],
+ ["Sleeping","Cot or bassinet"],["Sleeping","Cot mattress"],["Sleeping","Waterproof mattress protector"],["Sleeping","Cot sheets (x3)"],["Sleeping","Mosquito net"],["Sleeping","Swaddle wraps (x3)"],
+ ["Bathing & care","Baby bath tub"],["Bathing & care","Bath support or sponge"],["Bathing & care","Hooded towels (x3)"],["Bathing & care","Baby wash & shampoo"],["Bathing & care","Baby lotion / shea butter"],["Bathing & care","Petroleum jelly"],["Bathing & care","Cotton wool"],["Bathing & care","Methylated spirit (cord care)"],["Bathing & care","Baby nail clippers"],["Bathing & care","Soft hair brush"],["Bathing & care","Changing mat"],
+ ["Health","Digital thermometer"],["Health","Nasal aspirator"],["Health","Infant paracetamol (as doctor advises)"],["Health","Small first aid kit"],
+ ["Nappies","Newborn diapers (x2 packs)"],["Nappies","Size 1 diapers (x2 packs)"],["Nappies","Baby wipes (x6 packs)"],["Nappies","Diaper rash cream"],["Nappies","Diaper bag"],
+ ["For mama","Maternity gowns (x3)"],["For mama","Maternity pads (x3 packs)"],["For mama","Disposable underwear"],["For mama","Comfortable slippers"],["For mama","Wrappers (x2)"],
+ ["For Fawzy","Big brother gift (so he no jealous 😄)"],["For Fawzy","'Big Brother' t-shirt"],
+ ["Out & about","Car seat"],["Out & about","Baby carrier or wrap"],["Out & about","Stroller (optional)"]
+];
+
+/* ---------- HOSPITAL BAG ---------- */
+const BAG_DEFAULTS = [
+ ["For mama","Front-opening nightgowns (x3)"],["For mama","Wrappers (x2)"],["For mama","Maternity pads (x2 packs)"],["For mama","Disposable underwear"],["For mama","Toiletries (soap, toothbrush, towel)"],["For mama","Slippers"],["For mama","Hair scarf"],["For mama","Phone + long charger"],["For mama","Snacks, dates & drinks"],["For mama","Going-home outfit"],
+ ["For baby","Bodysuits (x3)"],["For baby","Sleepsuits (x2)"],["For baby","Cap, mittens & booties"],["For baby","Receiving blankets (x2)"],["For baby","Newborn diapers (1 pack)"],["For baby","Baby wipes"],["For baby","Cotton wool & methylated spirit"],["For baby","Shawl for going home"],
+ ["Documents & extras","Hospital card / antenatal folder"],["Documents & extras","ID card"],["Documents & extras","HMO / insurance details"],["Documents & extras","Cash + transfer app ready"],["Documents & extras","Important phone numbers written down"],["Documents & extras","Small pillow for comfort"]
+];
+
+/* ---------- DUAS ---------- */
+const DUAS = [
+ {a:"رَبِّ هَبْ لِي مِن لَّدُنكَ ذُرِّيَّةً طَيِّبَةً ۖ إِنَّكَ سَمِيعُ الدُّعَاءِ",
+  t:"Rabbi hab li min ladunka dhurriyyatan tayyibah, innaka samee'ud-du'a",
+  m:"My Lord, grant me from Yourself a good offspring. Indeed, You are the Hearer of prayer.",
+  s:"Surah Aal-Imran 3:38 — the dua of Prophet Zakariyya"},
+ {a:"رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا",
+  t:"Rabbana hab lana min azwajina wa dhurriyyatina qurrata a'yunin, waj'alna lil-muttaqeena imama",
+  m:"Our Lord, grant us from our spouses and offspring comfort to our eyes, and make us leaders of the righteous.",
+  s:"Surah Al-Furqan 25:74"},
+ {a:"وَإِنِّي أُعِيذُهَا بِكَ وَذُرِّيَّتَهَا مِنَ الشَّيْطَانِ الرَّجِيمِ",
+  t:"Wa inni u'eedhuha bika wa dhurriyyataha minash-shaytanir-rajeem",
+  m:"And I seek Your protection for her and her descendants from Shaytan, the rejected.",
+  s:"Surah Aal-Imran 3:36 — the mother of Maryam, for her child"},
+ {a:"رَبِّ اجْعَلْنِي مُقِيمَ الصَّلَاةِ وَمِن ذُرِّيَّتِي ۚ رَبَّنَا وَتَقَبَّلْ دُعَاءِ",
+  t:"Rabbij-'alni muqeemas-salati wa min dhurriyyati, Rabbana wa taqabbal du'a",
+  m:"My Lord, make me an establisher of prayer, and from my descendants too. Our Lord, accept my supplication.",
+  s:"Surah Ibrahim 14:40 — the dua of Prophet Ibrahim"},
+ {a:"حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ",
+  t:"Hasbunallahu wa ni'mal-wakeel",
+  m:"Allah is sufficient for us, and He is the best Disposer of affairs.",
+  s:"Surah Aal-Imran 3:173 — for anxious moments"},
+ {a:"لَّا إِلَٰهَ إِلَّا أَنتَ سُبْحَانَكَ إِنِّي كُنتُ مِنَ الظَّالِمِينَ",
+  t:"La ilaha illa anta, subhanaka, inni kuntu minaz-zalimin",
+  m:"There is no god but You; glory be to You. Indeed, I was among the wrongdoers.",
+  s:"Surah Al-Anbiya 21:87 — the dua of Yunus in distress"}
+];
+const REMINDERS = [
+ "Every discomfort you feel is counted. Nothing you carry for this child is wasted with Allah.",
+ "Rest is worship too, when the body carrying an amanah needs it.",
+ "On heavy days, lower the standard for the house and raise it for your rest. The home will forgive you; your body will thank you."
+];
+</script>
+<script>
+/* ---------- STORAGE ---------- */
+let MEM = null;
+function loadS(){
+  try{ const raw = localStorage.getItem('journey_v2'); if(raw) return JSON.parse(raw); }catch(e){}
+  try{ const old = localStorage.getItem('journey_v1'); if(old) return JSON.parse(old); }catch(e){}
+  return MEM;
+}
+function saveS(){
+  MEM = S;
+  try{ localStorage.setItem('journey_v2', JSON.stringify(S)); }catch(e){}
+}
+function freshState(name, edd){
+  return {
+    name:name, edd:edd,
+    v:3, startDoy: dayOfYear(),
+    nicks: NICKS_DEFAULT.slice(),
+    hisNames: HIS_DEFAULT.slice(),
+    shop: SHOP_DEFAULTS.map((x,i)=>({id:'s'+i, cat:x[0], name:x[1], status:'need', price:0})),
+    bag: BAG_DEFAULTS.map((x,i)=>({id:'b'+i, grp:x[0], name:x[1], done:false})),
+    fund:{target:500000, deps:[]},
+    fz:{stars:0, day:'', done:[]},
+    visits:[], qs:[], journal:[], notes:{}
+  };
+}
+function migrate(s){
+  if(!s) return s;
+  if(!s.nicks || !s.nicks.length) s.nicks = NICKS_DEFAULT.slice();
+  if(!s.fund) s.fund = {target:500000, deps:[]};
+  if(!s.fz) s.fz = {stars:0, day:'', done:[]};
+  if(!s.notes) s.notes = {};
+  if(!s.hisNames || !s.hisNames.length) s.hisNames = HIS_DEFAULT.slice();
+  if(typeof s.startDoy !== 'number') s.startDoy = dayOfYear();
+  if(!s.v || s.v < 3){
+    // rename old category and add items introduced in newer versions
+    (s.shop||[]).forEach(it=>{ if(it.cat==='For Fawzan') it.cat='For Fawzy'; });
+    const patch = [
+      ["For Fawzy","Big brother gift (so he no jealous 😄)"],
+      ["For Fawzy","'Big Brother' t-shirt"],
+      ["Feeding","Infant formula (only if doctor prescribes)"],
+      ["Feeding","Formula measuring flask (if formula is needed)"]
+    ];
+    patch.forEach((x,i)=>{
+      if(!(s.shop||[]).some(it=>it.name===x[1])){
+        s.shop.push({id:'p3'+i, cat:x[0], name:x[1], status:'need', price:0});
+      }
+    });
+    s.v = 3;
+  }
+  return s;
+}
+let S = migrate(loadS());
+(function(){ var nj=document.getElementById('nojs-note'); if(nj) nj.style.display='none'; })();
+
+/* ---------- HELPERS ---------- */
+const $ = id => document.getElementById(id);
+function esc(t){ return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function naira(n){ return '₦' + Number(n||0).toLocaleString('en-NG'); }
+function fmtDate(iso){ if(!iso) return ''; const d=new Date(iso+'T12:00:00'); return d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'}); }
+function toast(msg){ const t=$('toast'); t.textContent=msg; t.style.display='block'; clearTimeout(t._h); t._h=setTimeout(()=>t.style.display='none',1800); }
+function currentWeek(){
+  const edd = new Date(S.edd+'T12:00:00');
+  const days = 280 - Math.round((edd - new Date())/86400000);
+  return Math.max(4, Math.min(41, Math.floor(days/7)));
+}
+function daysToGo(){
+  const edd = new Date(S.edd+'T12:00:00');
+  return Math.round((edd - new Date())/86400000);
+}
+function dayOfYear(){
+  const now = new Date();
+  return Math.floor((now - new Date(now.getFullYear(),0,0))/86400000);
+}
+function rotIdx(len){
+  const off = dayOfYear() - (S && typeof S.startDoy==='number' ? S.startDoy : 0);
+  return ((off % len) + len) % len;
+}
+function todaysNick(){
+  const list = (S.nicks && S.nicks.length) ? S.nicks : NICKS_DEFAULT;
+  return list[rotIdx(list.length)];
+}
+function todaysHis(){
+  const list = (S.hisNames && S.hisNames.length) ? S.hisNames : HIS_DEFAULT;
+  return list[rotIdx(list.length)];
+}
+function deenForWeek(w){ return DEEN.find(d=>w<=d.max) || DEEN[DEEN.length-1]; }
+
+/* ---------- ONBOARDING ---------- */
+function obMode(){
+  const m = $('ob-mode').value;
+  $('ob-edd-wrap').style.display = m==='edd' ? 'block':'none';
+  $('ob-lmp-wrap').style.display = m==='lmp' ? 'block':'none';
+}
+function finishOnboard(){
+  const name = $('ob-name').value.trim() || 'Mama';
+  let edd = '';
+  if($('ob-mode').value==='edd'){ edd = $('ob-edd').value; }
+  else {
+    const lmp = $('ob-lmp').value;
+    if(lmp){ const d = new Date(lmp+'T12:00:00'); d.setDate(d.getDate()+280); edd = d.toISOString().slice(0,10); }
+  }
+  if(!edd){ toast('Please choose a date'); return; }
+  S = freshState(name, edd);
+  if(name && S.nicks.indexOf(name)===-1) S.nicks.unshift(name);
+  saveS();
+  $('onboard').classList.remove('show');
+  renderAll();
+}
+
+/* ---------- NAV ---------- */
+const TABS = ['scr-home','scr-lists','scr-fawzan','scr-visits','scr-faith','scr-more'];
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  $(id).classList.add('active');
+  TABS.forEach(t=>{ const b=$('nav-'+t); if(b) b.classList.toggle('on', t===id); });
+  window.scrollTo(0,0);
+}
+function showTab(id){ showScreen(id); }
+function openJournal(){ showScreen('scr-journal'); renderJournal(); }
+
+/* ---------- HOME ---------- */
+let gingerOffset = 0;
+function todaysGinger(){ return GINGER[(dayOfYear() + gingerOffset) % GINGER.length]; }
+function anotherGinger(){
+  gingerOffset++;
+  $('ginger-text').textContent = '\u201C' + todaysGinger() + '\u201D';
+}
+function renderHome(){
+  const cw = currentWeek();
+  const w = WEEKS[cw] || WEEKS[40];
+  const nick = todaysNick();
+  $('hdr-brand').textContent = 'For ' + nick;
+  $('hdr-date').textContent = new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long'});
+  document.querySelectorAll('.herName').forEach(e=>e.textContent=nick);
+  $('wk-num').textContent = cw;
+  $('wk-size').innerHTML = 'Baby is about the size of <b>' + esc(w.s) + '</b>';
+  const dtg = daysToGo();
+  $('wk-count').textContent = dtg >= 0 ? dtg + ' days until we meet baby · due ' + fmtDate(S.edd) : Math.abs(dtg) + ' days past the due date — any moment now';
+  $('wk-body').textContent = w.b;
+  $('wk-tip').innerHTML = '<b>This week:</b> ' + esc(w.t);
+  const circ = 2*Math.PI*56;
+  $('ring-prog').style.strokeDashoffset = circ * (1 - Math.min(cw,40)/40);
+  // Qur'an stage card
+  const d = deenForWeek(cw);
+  $('deen-ar').style.display = d.ar ? 'block' : 'none';
+  $('deen-ar').textContent = d.ar;
+  $('deen-m').textContent = d.m;
+  $('deen-ref').textContent = d.ref;
+  $('deen-n').textContent = d.n;
+  // note of the week
+  const nw = Math.min(Math.max(cw,5),40);
+  const txt = (S.notes && S.notes[nw]) || NOTE_DEFAULTS[nw];
+  $('note-text').textContent = '\u201C' + txt + '\u201D';
+  $('note-eyebrow').textContent = 'A note from ' + todaysHis();
+  $('note-from').textContent = '— ' + todaysHis() + ' · week ' + nw;
+  // daily ginger
+  $('ginger-text').textContent = '\u201C' + todaysGinger() + '\u201D';
+  // next visit
+  const today = new Date().toISOString().slice(0,10);
+  const up = S.visits.filter(v=>v.date>=today).sort((a,b)=>a.date.localeCompare(b.date))[0];
+  $('next-visit-card').style.display = up ? 'block':'none';
+  if(up) $('next-visit').innerHTML = '<div class="vt serif">'+esc(up.title||'Antenatal visit')+'</div><div class="vd">'+fmtDate(up.date)+'</div>';
+}
+
+/* ---------- LISTS ---------- */
+function setListMode(m){
+  $('segShop').classList.toggle('on', m==='shop');
+  $('segBag').classList.toggle('on', m==='bag');
+  $('segFund').classList.toggle('on', m==='fund');
+  $('list-shop').style.display = m==='shop'?'block':'none';
+  $('list-bag').style.display = m==='bag'?'block':'none';
+  $('list-fund').style.display = m==='fund'?'block':'none';
+}
+const STATUS_LABEL = {need:'To buy', have:'Have it', bought:'Bought'};
+function cycleStatus(id){
+  const it = S.shop.find(x=>x.id===id); if(!it) return;
+  it.status = it.status==='need' ? 'have' : it.status==='have' ? 'bought' : 'need';
+  saveS(); renderShop();
+}
+function setPrice(id, val){
+  const it = S.shop.find(x=>x.id===id); if(!it) return;
+  it.price = Math.max(0, parseInt(String(val).replace(/[^0-9]/g,''),10)||0);
+  saveS(); renderTotals();
+}
+function delItem(id){
+  S.shop = S.shop.filter(x=>x.id!==id); saveS(); renderShop();
+}
+function addItem(){
+  const nm = $('new-item-name').value.trim(); if(!nm){ toast('Type an item name'); return; }
+  S.shop.push({id:'s'+Date.now(), cat:$('new-item-cat').value, name:nm, status:'need', price:0});
+  $('new-item-name').value=''; saveS(); renderShop(); toast('Added ✓');
+}
+function renderTotals(){
+  let planned=0, spent=0;
+  S.shop.forEach(it=>{
+    if(it.status==='bought'){ spent+=it.price; planned+=it.price; }
+    else if(it.status==='need'){ planned+=it.price; }
+  });
+  $('tot-planned').textContent = naira(planned);
+  $('tot-spent').textContent = naira(spent);
+  $('tot-left').textContent = naira(Math.max(0,planned-spent));
+}
+function renderShop(){
+  let html='';
+  CATS.forEach(cat=>{
+    const items = S.shop.filter(x=>x.cat===cat);
+    if(!items.length) return;
+    html += '<div class="catTitle">'+esc(cat)+'</div><div class="card" style="padding:6px 16px">';
+    items.forEach(it=>{
+      html += '<div class="item">'
+        + '<div class="nm'+(it.status!=='need'?' done':'')+'">'+esc(it.name)+'</div>'
+        + '<input class="price" inputmode="numeric" placeholder="₦ est." value="'+(it.price?it.price.toLocaleString('en-NG'):'')+'" onchange="setPrice(\''+it.id+'\',this.value)">'
+        + '<button class="status '+it.status+'" onclick="cycleStatus(\''+it.id+'\')">'+STATUS_LABEL[it.status]+'</button>'
+        + '<button class="del" onclick="delItem(\''+it.id+'\')">×</button>'
+        + '</div>';
+    });
+    html += '</div>';
+  });
+  $('shop-list').innerHTML = html;
+  const sel = $('new-item-cat');
+  if(!sel.options.length) CATS.forEach(c=>{ const o=document.createElement('option'); o.value=o.textContent=c; sel.appendChild(o); });
+  renderTotals();
+}
+function toggleBag(id){
+  const it = S.bag.find(x=>x.id===id); if(!it) return;
+  it.done = !it.done; saveS(); renderBag();
+}
+function renderBag(){
+  let html=''; const grps=['For mama','For baby','Documents & extras'];
+  grps.forEach(g=>{
+    const items = S.bag.filter(x=>x.grp===g);
+    const done = items.filter(x=>x.done).length;
+    html += '<div class="catTitle">'+g+' <span class="small">('+done+'/'+items.length+' packed)</span></div><div class="card" style="padding:6px 16px">';
+    items.forEach(it=>{
+      html += '<label class="item" style="cursor:pointer"><input type="checkbox" '+(it.done?'checked':'')+' onchange="toggleBag(\''+it.id+'\')"><div class="nm'+(it.done?' done':'')+'">'+esc(it.name)+'</div></label>';
+    });
+    html += '</div>';
+  });
+  $('bag-list').innerHTML = html;
+}
+
+/* ---------- BABY FUND ---------- */
+function fundTotal(){ return S.fund.deps.reduce((a,d)=>a+(d.amt||0),0); }
+function setTarget(val){
+  const v = Math.max(0, parseInt(String(val).replace(/[^0-9]/g,''),10)||0);
+  if(v>0){ S.fund.target = v; saveS(); renderFund(); toast('Target updated ✓'); }
+}
+function addDep(){
+  const v = Math.max(0, parseInt(String($('dep-amt').value).replace(/[^0-9]/g,''),10)||0);
+  if(!v){ toast('Enter an amount'); return; }
+  S.fund.deps.unshift({id:'d'+Date.now(), date:new Date().toISOString().slice(0,10), amt:v});
+  $('dep-amt').value='';
+  saveS(); renderFund(); toast('E don enter the vault 💰');
+}
+function delDep(id){ S.fund.deps = S.fund.deps.filter(d=>d.id!==id); saveS(); renderFund(); }
+function renderFund(){
+  const total = fundTotal();
+  const target = S.fund.target || 0;
+  $('fund-saved').textContent = naira(total);
+  $('fund-target-line').textContent = 'saved of a ' + naira(target) + ' target';
+  const pct = target>0 ? Math.min(100, Math.round(total/target*100)) : 0;
+  $('fund-bar').style.width = pct + '%';
+  $('fund-left').textContent = total>=target && target>0
+    ? 'Target reached! Odogwu levels. 🏆'
+    : naira(Math.max(0,target-total)) + ' to go · ' + pct + '% there';
+  $('fund-target').value = target ? target.toLocaleString('en-NG') : '';
+  $('dep-list').innerHTML = S.fund.deps.length ? S.fund.deps.map(d=>
+    '<div class="card" style="padding:12px 16px;display:flex;align-items:center;justify-content:space-between">'
+    +'<div><div style="font-size:15px;color:var(--gold-soft)" class="serif">'+naira(d.amt)+'</div><div class="depnote">'+fmtDate(d.date)+'</div></div>'
+    +'<button class="del" onclick="delDep(\''+d.id+'\')">×</button></div>'
+  ).join('') : '<p class="small">No deposits yet. Even ₦5,000 today na progress.</p>';
+}
+
+/* ---------- FAWZAN ---------- */
+function fzToday(){
+  const t = new Date().toISOString().slice(0,10);
+  if(S.fz.day !== t){ S.fz.day = t; S.fz.done = []; saveS(); }
+}
+function fzToggle(id){
+  fzToday();
+  const i = S.fz.done.indexOf(id);
+  if(i >= 0){ S.fz.done.splice(i,1); S.fz.stars = Math.max(0, S.fz.stars-1); }
+  else { S.fz.done.push(id); S.fz.stars++; toast('Star secured! ⭐ Fawzy the champ'); }
+  saveS(); renderFawzan();
+}
+function renderFawzan(){
+  fzToday();
+  $('fz-stars').textContent = '⭐ ' + S.fz.stars;
+  const next = (Math.floor(S.fz.stars/10)+1)*10;
+  $('fz-milestone').textContent = S.fz.stars>0 && S.fz.stars%10===0
+    ? 'Milestone reached! Time for that agreed reward. 🎁'
+    : (next - S.fz.stars) + ' more star' + (next-S.fz.stars===1?'':'s') + ' to the next reward at ' + next;
+  $('fz-list').innerHTML = FZ_MISSIONS.map(m=>{
+    const done = S.fz.done.includes(m[0]);
+    return '<button class="mission'+(done?' done':'')+'" onclick="fzToggle(\''+m[0]+'\')">'
+      +'<span class="mstar">'+(done?'⭐':'☆')+'</span><span class="mtxt">'+esc(m[1])+'</span></button>';
+  }).join('');
+}
+
+/* ---------- VISITS & QUESTIONS ---------- */
+function addVisit(){
+  const d=$('v-date').value, t=$('v-title').value.trim(), n=$('v-notes').value.trim();
+  if(!d){ toast('Choose a date'); return; }
+  S.visits.push({id:'v'+Date.now(), date:d, title:t, notes:n});
+  $('v-date').value=''; $('v-title').value=''; $('v-notes').value='';
+  saveS(); renderVisits(); renderHome(); toast('Visit locked in 📅');
+}
+function delVisit(id){ S.visits=S.visits.filter(v=>v.id!==id); saveS(); renderVisits(); renderHome(); }
+function renderVisits(){
+  const list = [...S.visits].sort((a,b)=>b.date.localeCompare(a.date));
+  $('visit-list').innerHTML = list.length ? list.map(v=>
+    '<div class="card"><div class="visit"><div class="vd">'+fmtDate(v.date)+'</div>'
+    +'<div class="vt">'+esc(v.title||'Antenatal visit')+'</div>'
+    +(v.notes?'<div class="vn">'+esc(v.notes)+'</div>':'')
+    +'</div><button class="small" style="color:#D98080" onclick="delVisit(\''+v.id+'\')">Remove</button></div>'
+  ).join('') : '<p class="small">No visits logged yet. Your first antenatal registration will sit here.</p>';
+}
+function addQ(){
+  const t=$('new-q').value.trim(); if(!t) return;
+  S.qs.push({id:'q'+Date.now(), text:t, done:false});
+  $('new-q').value=''; saveS(); renderQs();
+}
+function toggleQ(id){ const q=S.qs.find(x=>x.id===id); if(q){ q.done=!q.done; saveS(); renderQs(); } }
+function delQ(id){ S.qs=S.qs.filter(x=>x.id!==id); saveS(); renderQs(); }
+function renderQs(){
+  $('q-list').innerHTML = S.qs.map(q=>
+    '<label class="item" style="cursor:pointer"><input type="checkbox" '+(q.done?'checked':'')+' onchange="toggleQ(\''+q.id+'\')"><div class="nm'+(q.done?' done':'')+'">'+esc(q.text)+'</div><button class="del" onclick="delQ(\''+q.id+'\')">×</button></label>'
+  ).join('');
+}
+
+/* ---------- FAITH ---------- */
+function renderFaith(){
+  let html = DUAS.map(d=>
+    '<div class="card"><div class="arabic">'+d.a+'</div><div class="translit">'+esc(d.t)+'</div><div class="meaning">'+esc(d.m)+'</div><div class="duasrc">'+esc(d.s)+'</div></div>'
+  ).join('');
+  html += '<div class="eyebrow" style="margin:18px 0 8px">Gentle reminders</div>';
+  html += REMINDERS.map(r=>'<div class="tip" style="margin-bottom:10px">'+esc(r)+'</div>').join('');
+  $('dua-list').innerHTML = html;
+}
+
+/* ---------- JOURNAL ---------- */
+function addEntry(){
+  const t=$('j-text').value.trim(); if(!t){ toast('Write something first'); return; }
+  S.journal.unshift({id:'j'+Date.now(), date:new Date().toISOString().slice(0,10), text:t});
+  $('j-text').value=''; saveS(); renderJournal(); toast('Saved ✓');
+}
+function delEntry(id){ S.journal=S.journal.filter(e=>e.id!==id); saveS(); renderJournal(); }
+function renderJournal(){
+  $('j-list').innerHTML = S.journal.length ? S.journal.map(e=>
+    '<div class="card jentry"><div class="jdate">'+fmtDate(e.date)+'</div><div class="jtext">'+esc(e.text)+'</div><div style="text-align:right;margin-top:8px"><button class="small" style="color:#D98080" onclick="delEntry(\''+e.id+'\')">Remove</button></div></div>'
+  ).join('') : '<p class="small">Your first entry will appear here. No one reads this but you.</p>';
+}
+
+/* ---------- NOTES EDIT ---------- */
+let editingWeek = null;
+function renderNotes(){
+  const cw = currentWeek();
+  let html='';
+  for(let w=5; w<=40; w++){
+    const txt = (S.notes && S.notes[w]) || NOTE_DEFAULTS[w];
+    const unlocked = w <= cw;
+    if(editingWeek===w){
+      html += '<div class="letter"><div class="eyebrow">Week '+w+' · editing</div>'
+        +'<textarea id="edit-note-box">'+esc(txt)+'</textarea>'
+        +'<div style="height:10px"></div><button class="btn btn-gold btn-sm" onclick="saveNote('+w+')">Save</button> '
+        +'<button class="btn btn-ghost btn-sm" onclick="editingWeek=null;renderNotes()">Cancel</button></div>';
+    } else if(unlocked){
+      html += '<div class="letter" onclick="editingWeek='+w+';renderNotes()"><div class="eyebrow">Week '+w+'</div><blockquote>\u201C'+esc(txt)+'\u201D</blockquote><div class="from">tap to edit</div></div>';
+    } else {
+      html += '<div class="letter locked" onclick="editingWeek='+w+';renderNotes()"><div class="eyebrow">Week '+w+' · 🔒 unlocks then</div><div class="from">tap to edit early (for him)</div></div>';
+    }
+  }
+  $('notes-list').innerHTML = html;
+}
+function saveNote(w){
+  const t = $('edit-note-box').value.trim();
+  if(!S.notes) S.notes={};
+  if(t) S.notes[w]=t;
+  editingWeek=null; saveS(); renderNotes(); renderHome(); toast('Note saved ✓');
+}
+
+/* ---------- SETTINGS ---------- */
+function saveSettings(){
+  const n=$('s-name').value.trim(), e=$('s-edd').value;
+  if(n) S.name=n; if(e) S.edd=e;
+  const nk = $('s-nicks').value.split('\n').map(x=>x.trim()).filter(Boolean);
+  if(nk.length) S.nicks = nk;
+  const hn = $('s-his').value.split('\n').map(x=>x.trim()).filter(Boolean);
+  if(hn.length) S.hisNames = hn;
+  saveS(); renderAll(); toast('Saved ✓'); showScreen('scr-home');
+}
+
+/* ---------- BACKUP ---------- */
+function doBackup(){
+  const data = JSON.stringify(S);
+  const done = ()=>toast('Backup copied — paste it in WhatsApp to yourself');
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(data).then(done).catch(()=>{ $('restore-box').value=data; toast('Backup shown below — copy it manually'); });
+  } else { $('restore-box').value=data; toast('Backup shown below — copy it manually'); }
+}
+function doRestore(){
+  try{
+    const obj = JSON.parse($('restore-box').value.trim());
+    if(!obj || !obj.edd) throw 0;
+    S = migrate(obj); saveS(); renderAll(); toast('Everything restored ✓'); showScreen('scr-home');
+  }catch(e){ toast('That does not look like a valid backup'); }
+}
+
+/* ---------- PASSCODE ---------- */
+const PASSCODE = 'kokoje'; /* <<< change this one word to your secret word */
+function isUnlocked(){ try{ return localStorage.getItem('journey_unlock')==='1'; }catch(e){ return w_unlock; } }
+let w_unlock = false;
+function tryUnlock(){
+  const v = $('lock-input').value.trim().toLowerCase();
+  if(v === PASSCODE.toLowerCase()){
+    w_unlock = true;
+    try{ localStorage.setItem('journey_unlock','1'); }catch(e){}
+    $('lock').classList.remove('show');
+    afterUnlock();
+  } else {
+    const inp=$('lock-input'); inp.value=''; inp.classList.remove('shake'); void inp.offsetWidth; inp.classList.add('shake');
+    toast('Hmm, that is not our word 😄 Try again');
+  }
+}
+$('lock-input') && $('lock-input').addEventListener('keydown', e=>{ if(e.key==='Enter') tryUnlock(); });
+
+/* ---------- WELCOME ---------- */
+function closeWelcome(){
+  try{ localStorage.setItem('journey_welcomed','1'); }catch(e){}
+  $('welcome').classList.remove('show');
+  $('onboard').classList.add('show');
+}
+function afterUnlock(){
+  if(!S){
+    let seen = false;
+    try{ seen = localStorage.getItem('journey_welcomed')==='1'; }catch(e){}
+    if(!seen){ $('welcome').classList.add('show'); }
+    else { $('onboard').classList.add('show'); }
+  } else {
+    renderAll();
+  }
+}
+
+/* ---------- ADD TO HOME SCREEN NUDGE ---------- */
+function isStandalone(){
+  return (navigator.standalone === true) || (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+}
+function dismissA2HS(){ try{ localStorage.setItem('journey_a2hs','1'); }catch(e){} $('a2hs').style.display='none'; }
+function renderA2HS(){
+  let dismissed=false; try{ dismissed = localStorage.getItem('journey_a2hs')==='1'; }catch(e){}
+  if(dismissed || isStandalone() || !S){ $('a2hs').style.display='none'; return; }
+  const ios = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+  $('a2hs-text').innerHTML = ios
+    ? '<b style="color:var(--gold-soft)">Keep me on your phone:</b> tap the Share button <span style="font-size:15px">⎋</span> below, then <b>Add to Home Screen</b>. I will sit beside your other apps.'
+    : '<b style="color:var(--gold-soft)">Keep me on your phone:</b> tap the ⋮ menu, then <b>Add to Home screen</b>. I will sit beside your other apps.';
+  $('a2hs').style.display='flex';
+}
+
+/* ---------- INIT ---------- */
+function renderAll(){
+  if(!S){ $('onboard').classList.add('show'); return; }
+  $('s-name').value=S.name; $('s-edd').value=S.edd;
+  $('s-nicks').value=(S.nicks||NICKS_DEFAULT).join('\n');
+  $('s-his').value=(S.hisNames||HIS_DEFAULT).join('\n');
+  renderA2HS();
+  renderHome(); renderShop(); renderBag(); renderFund(); renderFawzan();
+  renderVisits(); renderQs(); renderFaith(); renderJournal(); renderNotes();
+}
+if(isUnlocked()){ afterUnlock(); } else { $('lock').classList.add('show'); }
+showScreen('scr-home');
+</script>
+</body>
+</html>
